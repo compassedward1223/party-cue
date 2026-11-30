@@ -262,28 +262,28 @@ zh:{
   mode:'扭汽球安排', avg:'每個造型用球數', waste:'爆裂備用 %',
   extra:'額外備用球', pace:'每個造型所需分鐘（排隊／攤位）', inflator:'打氣方式',
   ref:'時間起點（請按自己的風格修改）',
-  footer:'派對提詞 Party Cue v1.0 — 供你自己的演出重複使用的離線規劃工具。所列時間只是起點，不是規定。本工具不是接案、報價或魔術揭密課程。請向主辦確認乳膠政策及場地規則。',
-  arrival:function(t,s){return '建議於 '+t+' 到場（開場前 '+s+' 分鐘佈置）。';},
+  footer:'派對提詞 Party Cue v1.0 — 離線規劃工具，可供你自己的演出重複使用。所列時間只是起點，不是規定。本工具不是接案、報價或魔術揭密課程。請向主辦確認乳膠政策及場地規則。',
+  arrival:function(t,s){return '建議 '+t+' 到場（開場前 '+s+' 分鐘佈置）。';},
   types:{opening:'開場',trick:'魔術',participate:'互動魔術',balloon:'扭汽球',game:'遊戲',break:'緩衝',closer:'收場',photos:'合照／道別',custom:'自訂'},
   venues:{home:'住宅',clubhouse:'屋苑會所／派對房',school:'學校／幼稚園',outdoor:'戶外／公園',restaurant:'食肆',quiet:'安靜／小群探訪'},
   ages:{'3-5':'3–5 歲','6-8':'6–8 歲','9-12':'9–12 歲',mixed:'混合年齡'},
-  modes:{none:'是次不扭汽球',birthday:'只為壽星（及可選一兩位協助的小朋友）', 'one-each':'每位小朋友一個造型', station:'限時扭汽球攤位'},
+  modes:{none:'今次不扭汽球',birthday:'只為壽星（及可選一兩位協助的小朋友）', 'one-each':'每位小朋友一個造型', station:'限時扭汽球攤位'},
   inflators:{electric:'電動打氣機',hand:'手動打氣筒',pre:'出門前預先吹好'},
-  demo:'這是預覽版。完整版 Party Cue 下載可列印、匯出及儲存。',
-  confirmSuggest:'要用目前時長、年齡層和場地的建議流程，取代現有流程嗎？自訂環節名稱會消失。',
-  over:function(n){return '已超出預訂時長 '+n+' 分鐘。';},
+  demo:'這是預覽版。下載完整版 Party Cue 後，即可列印、匯出及儲存。',
+  confirmSuggest:'要用現時時長、年齡層和場地的建議流程，覆蓋現有流程嗎？自訂的環節名稱會被刪去。',
+  over:function(n){return '已超出原訂時長 '+n+' 分鐘。';},
   under:function(n){return '尚餘 '+n+' 分鐘未編排 — 可加緩衝、遊戲或合照。';},
-  on:'流程剛好配合預訂時長。',
+  on:'流程剛好配合原訂時長。',
   totals:function(used,dur,arrive,end){return '演出 '+used+' / '+dur+' 分鐘  ·  到場 '+arrive+'  ·  結束 '+end;},
   needBalloons:function(n){return '應帶 '+n+' 個 260Q 長汽球（已計爆裂備用及額外備用）。';},
   sculptures:function(n){return '預計造型數目：'+n;},
   balloonTime:function(need,have){return '排隊／攤位約需 '+need+' 分鐘'+(have!=null?'；流程中汽球環節共 '+have+' 分鐘。':'。');},
-  latexWarn:'已標示乳膠敏感。請勿攜帶普通 260Q 乳膠汽球。演出前向主辦確認非乳膠方案。',
-  tightBalloons:'以目前速度，預訂時間內難以做到每位小朋友一個造型。請改為只為壽星、設攤位上限，或加長時段。',
+  latexWarn:'已註明有乳膠敏感。請勿攜帶普通 260Q 乳膠汽球。演出前向主辦確認非乳膠方案。',
+  tightBalloons:'以現時速度，原訂時間內很難做到每位小朋友一個造型。請改為只為壽星、設攤位上限，或加長時段。',
   outdoor:'戶外場次：請加遮陽、汽球重物、食水，並提高爆裂備用 — 高溫和粗糙表面較易爆球。',
-  quiet:'安靜探訪設定：環節較短、音量較低、避免大聲效果。請向主辦確認探訪規則及乳膠政策。這不是醫療建議。',
+  quiet:'已選安靜探訪：環節較短、音量較低、避免大聲效果。請向主辦確認探訪規則及乳膠政策。這不是醫療建議。',
   clubhouse:'會所／派對房：請確認入場時間、升降機、插座，以及是否提供桌子。',
-  preInflate:'預先打氣：請備袋子或網袋，並預留在家準備時間。運送途中受熱可能爆球。',
+  preInflate:'預先打氣：請備袋子或網袋，並預留在家準備的時間。運送途中受熱可能爆球。',
   packed:function(d,t){return '已備 '+d+' / '+t+' 項';}
 }
 };
@@ -544,8 +544,8 @@ function packingItems(){
   const e=state.event, b=state.balloon, zh=state.lang==='zh';
   const items=[];
   const add=(id,en,z)=>items.push({id,label:zh?z:en});
-  add('runsheet','Printed run sheet + backup copy on your phone','列印流程表，電話亦存一份備份');
-  add('phone','Fully charged phone and a small power bank','電話充滿電，加小型充電器');
+  add('runsheet','Printed run sheet + backup copy on your phone','列印流程表，電話也留一份備份');
+  add('phone','Fully charged phone and a small power bank','電話充滿電，另備流動充電器');
   add('water','Water for you; pack extra if outdoors','自備食水；戶外請多帶');
   add('sanitizer','Hand sanitizer and wet wipes','搓手液及濕紙巾');
   add('wastes','Bin bag or balloon-scrap bag','垃圾袋或汽球碎袋');
@@ -555,7 +555,7 @@ function packingItems(){
   add('host','Host phone, address, and parking / access notes','主辦電話、地址、停車／出入備註');
   if(e.venueType==='clubhouse' || e.venueType==='school') add('power','Extension lead; confirm sockets in advance','拖板；預先確認插座');
   if(e.venueType==='outdoor'){ add('shade','Shade / hat and extra water','遮陽／帽及額外食水'); add('weights','Balloon weights and a ground sheet if needed','汽球重物，需要時加地墊'); }
-  if(e.venueType==='restaurant') add('closeup','Close-up pad or a small tray; plan a tighter footprint','近景墊或小托盤；預備較窄場地');
+  if(e.venueType==='restaurant') add('closeup','Close-up pad or a small tray; plan a tighter footprint','近景墊或小托盤；場地較窄，預先計劃位置');
   if(e.venueType==='quiet') add('quietkit','Quiet props only; extra sanitizer; confirm visiting rules','只用較安靜道具；加備搓手液；確認探訪規則');
   if(b.mode!=='none' && !e.latexAllergy){
     add('balloons','260Q balloons in the calculated quantity, mixed colours','按計算數量帶齊 260Q 長汽球，顏色混合');
@@ -606,14 +606,14 @@ function renderAll(){
   const stats=[];
   stats.push(stat(i.sculptures(bm.sculptures)));
   if(e.latexAllergy){ stats.push(stat(i.latexWarn)); }
-  else if(state.balloon.mode==='none'){ stats.push(stat(state.lang==='zh'?'是次不計算扭汽球用球。':'No twisting balloons to pack for this booking.')); }
+  else if(state.balloon.mode==='none'){ stats.push(stat(state.lang==='zh'?'今次不計算扭汽球用球。':'No twisting balloons to pack for this booking.')); }
   else {
     stats.push(stat(i.needBalloons(bm.total), true));
     stats.push(stat(i.balloonTime(Math.ceil(bm.timeNeed*10)/10, bm.have)));
   }
   document.getElementById('balloonStats').innerHTML = stats.join('');
   document.getElementById('balloonHint').textContent = state.lang==='zh'
-    ? '260Q 是派對造型最常用的長汽球。數字是出發用的規劃數量，不是保證。'
+    ? '260Q 是派對造型最常用的長汽球。數字只供出發規劃，並非保證。'
     : '260Q is the usual long balloon for party sculptures. These figures are a packing plan, not a guarantee.';
 
   const items=packingItems();
