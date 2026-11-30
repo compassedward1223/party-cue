@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Party Cue — Kids Entertainer Run-of-Show Planner / 派對提詞</title>
+<meta name="description" content="Offline bilingual planner for children’s entertainers: timed rundown, 260Q balloon count, and a venue-aware packing list. English and Traditional Chinese.">
+<link rel="canonical" href="https://compassedward1223.github.io/party-cue/">
+<meta property="og:title" content="Party Cue — Kids Entertainer Run-of-Show Planner">
+<meta property="og:description" content="A reusable offline run-of-show planner: timing, balloon counts, packing list. EN / 繁中.">
+<meta property="og:image" content="images/party-cue-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --paper:#f3eee6;--ink:#1a1714;--muted:#6b6258;--card:#fffdf8;--line:#e4d9c8;
+  --teal:#0e6b63;--teal-d:#0a4f4a;--coral:#c23a2e;
+  --sans:ui-sans-serif,system-ui,"Segoe UI","PingFang TC","PingFang HK","Noto Sans CJK HK","Microsoft JhengHei",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.5}
+a{color:var(--teal-d)}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 80px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:44px;height:44px;border-radius:12px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:transparent;padding:7px 12px;font-weight:700;color:var(--muted);cursor:pointer;font:inherit}
+.seg button[aria-pressed="true"]{background:var(--teal);color:#fff}
+h1{font-size:clamp(2rem,5vw,3.1rem);letter-spacing:-.03em;line-height:1.1;margin:0 0 12px}
+.lead{font-size:1.15rem;color:var(--muted);max-width:38rem;margin:0 0 24px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.btn{display:inline-block;border-radius:12px;padding:12px 18px;font-weight:750;text-decoration:none;border:1px solid var(--line)}
+.btn-p{background:var(--teal);border-color:var(--teal-d);color:#fff}
+.btn-g{background:var(--card);color:var(--ink)}
+.shot{width:100%;border-radius:20px;border:1px solid var(--line);box-shadow:0 8px 28px rgba(26,23,20,.08);background:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:36px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h2{margin:0 0 8px;font-size:1.05rem}
+.price{font-weight:800;font-size:1.3rem;margin:8px 0}
+.fine{color:var(--muted);font-size:.85rem}
+.not{margin-top:8px}
+footer{margin-top:48px;color:var(--muted);font-size:.85rem}
+[data-lang="zh"] .en,[data-lang="en"] .zh{display:none}
+</style>
+</head>
+<body data-lang="en">
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="mark">PC</div><div><strong>Party Cue</strong><div class="fine zh">派對提詞</div><div class="fine en">派對提詞</div></div></div>
+    <div class="seg" role="group" aria-label="Language">
+      <button type="button" id="btnEn" aria-pressed="true">EN</button>
+      <button type="button" id="btnZh" aria-pressed="false">繁中</button>
+    </div>
+  </header>
+
+  <h1 class="en">Plan the clock.<br>Then pack the bag.</h1>
+  <h1 class="zh">先把流程排好，<br>再出發。</h1>
+  <p class="lead en">A reusable offline planner for children’s magicians, balloon twisters, and kids’ party entertainers. Timed rundown, 260Q balloon count, and a packing list that changes with the venue — in English and Traditional Chinese.</p>
+  <p class="lead zh">給兒童魔術師、扭汽球和小朋友派對表演者用的離線規劃工具。帶時鐘時間的流程、260Q 汽球數量，以及隨場地而變的出發清單。支援英文與繁體中文。</p>
+
+  <div class="cta">
+    <a class="btn btn-p" id="buy" href="https://compassedward.gumroad.com/l/partycue">
+      <span class="en">Get Party Cue on Gumroad — US$15</span>
+      <span class="zh">到 Gumroad 購買派對提詞 — US$15</span>
+    </a>
+    <a class="btn btn-g" href="demo.html">
+      <span class="en">Try the demo (print &amp; export locked)</span>
+      <span class="zh">試用預覽（列印與匯出已鎖定）</span>
+    </a>
+  </div>
+  <p class="fine en">US$15 is a recommended price based on comparable public listings. You buy a single HTML file you keep. Purchase is on Gumroad at the button above.</p>
+  <p class="fine zh">US$15 是按公開比較商品建議的售價。你買到的是可保留的單一 HTML 檔。請按上方按鈕到 Gumroad 購買。</p>
+
+  <img class="shot en" src="images/hero-en.png" alt="Party Cue planner showing a 60-minute clubhouse rundown, balloon count, and packing list">
+  <img class="shot zh" src="images/hero-zh.png" alt="派對提詞工具介面：60 分鐘會所流程、汽球數量與出發清單">
+
+  <div class="grid">
+    <div class="card"><h2 class="en">Timed run of show</h2><h2 class="zh">帶時鐘的流程</h2>
+      <p class="en">Clock times from your start, a suggested arrival after setup, and a warning if the rundown overruns the booking.</p>
+      <p class="zh">由開場時間推算每個環節的時鐘時間、建議到場時間，以及超時提示。</p>
+    </div>
+    <div class="card"><h2 class="en">Balloon count</h2><h2 class="zh">汽球數量</h2>
+      <p class="en">Birthday-only, one per child, or a timed station. Pack a 260Q count with a breakage buffer, and see if “one each” will actually fit.</p>
+      <p class="zh">只為壽星、每位一個，或限時攤位。計算帶多少 260Q（含爆裂備用），並提示「每位一個」是否趕得及。</p>
+    </div>
+    <div class="card"><h2 class="en">Venue-aware packing</h2><h2 class="zh">按場地的出發清單</h2>
+      <p class="en">Home, estate clubhouse, school, outdoor, restaurant, or a quiet small-group visit. Tick the list off on your phone.</p>
+      <p class="zh">住宅、屋苑會所、學校、戶外、食肆，或安靜小群探訪。可在電話上逐項剔走。</p>
+    </div>
+    <div class="card"><h2 class="en">Yours, offline</h2><h2 class="zh">離線、可重複使用</h2>
+      <p class="en">One HTML file. No account to open it. Export a JSON backup, print a PDF run sheet, switch EN / 繁中.</p>
+      <p class="zh">單一 HTML 檔，開啟無需帳戶。可匯出 JSON 備份、列印 PDF 流程表，並切換中英文。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="en">What this is not</h2>
+    <h2 class="zh">這不是什麼</h2>
+    <p class="en not">Not a booking or pricing course. Not a balloon-twisting tutorial or a magic-method book — you plug in your own material. Timings and balloon counts are starting points, not guarantees. Confirm latex policy and venue rules with the organiser.</p>
+    <p class="zh not">不是接案或報價課程，也不是扭汽球教程或魔術揭密 — 你填入自己的節目。時間與汽球數量只是起點，不是保證。請向主辦確認乳膠政策及場地規則。</p>
+    <p class="price">US$15</p>
+    <p class="fine en">Recommended price from comparable public listings opened when this page was prepared (individual balloon tutorials US$10–$20; a children’s entertainment lecture-notes listing at US$25; long-form guides at £35+). Not a promise of sales.</p>
+    <p class="fine zh">售價是按準備此頁時已打開的公開比較商品建議（單一扭汽球教程 US$10–$20；兒童表演講義 US$25；長篇指南 £35 起）。不是銷量保證。</p>
+    <p><a class="btn btn-p" href="https://compassedward.gumroad.com/l/partycue"><span class="en">Buy on Gumroad</span><span class="zh">到 Gumroad 購買</span></a></p>
+  </div>
+
+  <footer>
+    <p class="en">Party Cue v1.0 · A digital product from the Compass Edward store. Demo at <a href="demo.html">demo.html</a>. The full unlocked file is the Gumroad download.</p>
+    <p class="zh">派對提詞 Party Cue v1.0 · Compass Edward 商店的數碼產品。預覽見 <a href="demo.html">demo.html</a>。完整解鎖檔在 Gumroad 下載中。</p>
+  </footer>
+</div>
+<script>
+const root=document.body;
+function setLang(l){
+  root.setAttribute('data-lang', l);
+  document.getElementById('btnEn').setAttribute('aria-pressed', l==='en'?'true':'false');
+  document.getElementById('btnZh').setAttribute('aria-pressed', l==='zh'?'true':'false');
+  document.documentElement.lang = l==='zh'?'zh-HK':'en';
+}
+document.getElementById('btnEn').onclick=()=>setLang('en');
+document.getElementById('btnZh').onclick=()=>setLang('zh');
+if((navigator.language||'').toLowerCase().startsWith('zh')) setLang('zh');
+</script>
+</body>
+</html>

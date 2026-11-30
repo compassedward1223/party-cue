@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en" data-demo="1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Party Cue — Kids Entertainer Run-of-Show Planner</title>
+<meta name="description" content="Offline run-of-show planner for children's entertainers: timing, balloon counts, and a packing list. English and Traditional Chinese.">
+<style>
+:root{
+  --paper:#f3eee6;
+  --ink:#1a1714;
+  --muted:#6b6258;
+  --card:#fffdf8;
+  --line:#e4d9c8;
+  --teal:#0e6b63;
+  --teal-d:#0a4f4a;
+  --teal-s:#e6f3f1;
+  --coral:#c23a2e;
+  --coral-s:#fbecea;
+  --gold:#b8923a;
+  --gold-s:#f7efd8;
+  --ok:#1f6b3a;
+  --ok-s:#e7f5ec;
+  --shadow:0 1px 2px rgba(26,23,20,.06),0 8px 24px rgba(26,23,20,.06);
+  --radius:16px;
+  --sans:ui-sans-serif,system-ui,"Segoe UI","PingFang TC","PingFang HK","Noto Sans CJK HK","Noto Sans CJK TC","Microsoft JhengHei","Hiragino Sans CNS",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.45}
+body{min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 20px 80px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.mark{width:44px;height:44px;border-radius:12px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800;letter-spacing:.02em;flex-shrink:0;box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)}
+.brand h1{margin:0;font-size:1.35rem;letter-spacing:-.02em;line-height:1.1}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:.82rem}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;box-shadow:var(--shadow);font-weight:600;font-size:.88rem}
+.btn:hover{border-color:#cbb89a}
+.btn:focus-visible,.field:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.btn-primary{background:var(--teal);border-color:var(--teal-d);color:#fff}
+.btn-primary:hover{background:var(--teal-d)}
+.btn-danger{color:var(--coral);border-color:#e8c4bf}
+.btn-ghost{background:transparent;box-shadow:none}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:transparent;padding:7px 12px;font-weight:700;font-size:.82rem;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.card h2{margin:0 0 12px;font-size:1.05rem}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+label.lbl{display:flex;flex-direction:column;gap:4px;font-size:.78rem;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.field,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;font-weight:500}
+textarea{min-height:64px;resize:vertical}
+.check{display:flex;align-items:center;gap:8px;font-weight:650;font-size:.9rem;color:var(--ink)}
+.check input{width:16px;height:16px;accent-color:var(--teal)}
+.warns{display:grid;gap:8px;margin:0 0 16px}
+.warn,.ok,.info{border-radius:12px;padding:10px 12px;font-size:.9rem;font-weight:600}
+.warn{background:var(--coral-s);color:#7a221b;border:1px solid #f0c7c2}
+.ok{background:var(--ok-s);color:var(--ok);border:1px solid #c8e6d3}
+.info{background:var(--gold-s);color:#6a5110;border:1px solid #ead89a}
+.layout{display:grid;grid-template-columns:1.4fr .9fr;gap:16px;margin-top:16px}
+.timeline{display:flex;height:14px;border-radius:999px;overflow:hidden;background:#ebe4d8;margin:8px 0 16px;border:1px solid var(--line)}
+.timeline span{display:block;height:100%}
+.t-opening,.t-trick,.t-participate{background:#0e6b63}
+.t-balloon{background:#c23a2e}
+.t-game{background:#b8923a}
+.t-closer{background:#1f4e79}
+.t-photos,.t-break,.t-custom{background:#8a8176}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:-6px 0 14px;font-size:.75rem;color:var(--muted);font-weight:650}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+.seg-list{display:grid;gap:8px}
+.seg-row{display:grid;grid-template-columns:auto 128px 1fr 72px auto;gap:8px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:8px;background:#fff}
+.clock{font-variant-numeric:tabular-nums;font-weight:800;font-size:.82rem;color:var(--teal-d);padding:6px 2px;min-width:64px}
+.seg-row input[type="number"]{width:100%}
+.seg-type{font-size:.78rem;padding:6px}
+.iconbtns{display:flex;flex-direction:column;gap:4px}
+.iconbtns button{border:1px solid var(--line);background:var(--paper);border-radius:8px;width:28px;height:24px;padding:0;font-size:12px;font-weight:800}
+.totals{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-weight:750}
+.over{color:var(--coral)}
+.under{color:#8a5a00}
+.on{color:var(--ok)}
+.side{display:grid;gap:16px;align-content:start}
+.stat{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.stat b{font-variant-numeric:tabular-nums}
+.pack{display:grid;gap:6px;margin-top:8px}
+.pack label{display:flex;gap:8px;align-items:flex-start;font-size:.88rem}
+.pack input{margin-top:3px;accent-color:var(--teal)}
+.hint{font-size:.8rem;color:var(--muted);font-weight:500;margin:6px 0 0}
+details.ref{margin-top:16px}
+details.ref summary{cursor:pointer;font-weight:750}
+.demo-banner{background:#1a1714;color:#fff;padding:10px 16px;text-align:center;font-weight:700}
+.demo-banner a{color:#f3d37a}
+footer.fine{margin-top:28px;color:var(--muted);font-size:.78rem}
+@media (max-width:960px){
+  .layout,.g2,.g3,.g4{grid-template-columns:1fr}
+  .seg-row{grid-template-columns:1fr 1fr; }
+  .clock{grid-column:1/-1}
+}
+@media print{
+  body{background:#fff;font-size:11.5pt}
+  .no-print, .iconbtns, .actions, .demo-banner, details.ref, .add-row{display:none !important}
+  .wrap{max-width:none;padding:0}
+  .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
+  .layout{grid-template-columns:1fr;gap:12px}
+  .seg-row{grid-template-columns:80px 1fr 70px;border:0;border-bottom:1px solid #ddd;border-radius:0}
+  a{text-decoration:none;color:inherit}
+  .brand p::after{content:"  ·  Printed run sheet"}
+}
+</style>
+</head>
+<body>
+<div id="demoBanner" class="demo-banner" hidden></div>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">PC</div>
+      <div>
+        <h1 id="title">Party Cue</h1>
+        <p id="tagline">Kids entertainer run-of-show planner</p>
+      </div>
+    </div>
+    <div class="actions no-print">
+      <div class="seg" role="group" aria-label="Language">
+        <button type="button" id="btnEn" aria-pressed="true">EN</button>
+        <button type="button" id="btnZh" aria-pressed="false">繁中</button>
+      </div>
+      <button class="btn" id="btnTemplate" type="button"></button>
+      <button class="btn" id="btnImport" type="button"></button>
+      <button class="btn" id="btnExport" type="button"></button>
+      <button class="btn btn-primary" id="btnPrint" type="button"></button>
+      <input id="fileIn" type="file" accept="application/json,.json" hidden>
+    </div>
+  </header>
+
+  <section class="card" id="setupCard">
+    <h2 id="setupTitle"></h2>
+    <div class="grid g3">
+      <label class="lbl"><span id="lEvent"></span><input class="field" id="eventName"></label>
+      <label class="lbl"><span id="lDate"></span><input class="field" id="eventDate" type="date"></label>
+      <label class="lbl"><span id="lStart"></span><input class="field" id="startTime" type="time"></label>
+      <label class="lbl"><span id="lHost"></span><input class="field" id="host"></label>
+      <label class="lbl"><span id="lPhone"></span><input class="field" id="phone"></label>
+      <label class="lbl"><span id="lVenue"></span><input class="field" id="venue"></label>
+      <label class="lbl"><span id="lVenueType"></span><select id="venueType"></select></label>
+      <label class="lbl"><span id="lKids"></span><input class="field" id="kids" type="number" min="1" max="80"></label>
+      <label class="lbl"><span id="lAge"></span><select id="ageBand"></select></label>
+      <label class="lbl"><span id="lDuration"></span><select id="durationMin"></select></label>
+      <label class="lbl"><span id="lSetup"></span><input class="field" id="setupMin" type="number" min="0" max="120"></label>
+      <label class="lbl check" style="flex-direction:row;align-items:center;margin-top:22px"><input type="checkbox" id="latexAllergy"><span id="lLatex"></span></label>
+    </div>
+    <div class="grid" style="margin-top:12px">
+      <label class="lbl"><span id="lAddress"></span><input class="field" id="address"></label>
+      <label class="lbl"><span id="lNotes"></span><textarea id="notes" placeholder=""></textarea></label>
+    </div>
+    <p class="hint" id="arrivalHint"></p>
+  </section>
+
+  <div id="warns" class="warns" style="margin-top:16px"></div>
+
+  <div class="layout">
+    <section class="card">
+      <h2 id="runTitle"></h2>
+      <div class="timeline" id="timeline" aria-hidden="true"></div>
+      <div class="legend" id="legend"></div>
+      <div class="seg-list" id="segList"></div>
+      <div class="add-row no-print" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" type="button" id="btnAdd"></button>
+        <button class="btn" type="button" id="btnSuggest"></button>
+      </div>
+      <div class="totals" id="totals"></div>
+    </section>
+
+    <div class="side">
+      <section class="card">
+        <h2 id="balTitle"></h2>
+        <div class="grid">
+          <label class="lbl"><span id="lMode"></span><select id="balloonMode"></select></label>
+          <div class="g2 grid">
+            <label class="lbl"><span id="lAvg"></span><input class="field" id="avgBalloons" type="number" min="1" max="6" step="0.1"></label>
+            <label class="lbl"><span id="lWaste"></span><input class="field" id="wastePct" type="number" min="0" max="40"></label>
+            <label class="lbl"><span id="lExtra"></span><input class="field" id="extra" type="number" min="0" max="50"></label>
+            <label class="lbl"><span id="lPace"></span><input class="field" id="minutesPerSculpture" type="number" min="0.5" max="8" step="0.5"></label>
+          </div>
+          <label class="lbl"><span id="lInflator"></span><select id="inflator"></select></label>
+        </div>
+        <div id="balloonStats" style="margin-top:10px"></div>
+        <p class="hint" id="balloonHint"></p>
+      </section>
+      <section class="card">
+        <h2 id="packTitle"></h2>
+        <div class="pack" id="packList"></div>
+      </section>
+    </div>
+  </div>
+
+  <details class="ref card" style="margin-top:16px">
+    <summary id="refTitle"></summary>
+    <div id="refBody" class="hint" style="margin-top:10px"></div>
+  </details>
+
+  <footer class="fine" id="footer"></footer>
+</div>
+<script>
+(function(){
+const PARAMS = new URLSearchParams(location.search);
+const DEMO = PARAMS.get('demo') === '1' || document.documentElement.dataset.demo === '1';
+const LANG_PARAM = (PARAMS.get('lang')||'').toLowerCase();
+
+const T = {
+en:{
+  tagline:'Kids entertainer run-of-show planner',
+  setup:'Show setup', run:'Run of show', bal:'Balloon count', pack:'Packing list',
+  event:'Event name', date:'Date', start:'Show start', host:'Host / organiser',
+  phone:'Host phone', venue:'Venue name', venueType:'Venue type', kids:'Number of children',
+  age:'Age band', duration:'Show length', setupMin:'Setup before start (min)',
+  latex:'Known or possible latex allergy', address:'Address / access notes',
+  notes:'Notes (allergies, parking, power, quiet hours)',
+  template:'Load template', imp:'Import', exp:'Export JSON', print:'Print / PDF',
+  add:'Add segment', suggest:'Rebuild suggested rundown',
+  mode:'Balloon plan', avg:'Balloons per sculpture', waste:'Breakage buffer %',
+  extra:'Extra balloons', pace:'Minutes per sculpture (line/station)', inflator:'Inflation',
+  ref:'Timing starting points (edit to fit your style)',
+  footer:'Party Cue v1.0 — a reusable offline planner for your own shows. Timings are starting points, not rules. This is not a booking, pricing, or magic-method course. Confirm latex policy and venue rules with the organiser.',
+  arrival:function(t,s){return 'Plan to arrive by '+t+' ('+s+' min setup before show start).';},
+  types:{opening:'Opening',trick:'Trick',participate:'Participation',balloon:'Balloons',game:'Game',break:'Break / buffer',closer:'Closer',photos:'Photos',custom:'Custom'},
+  venues:{home:'Home',clubhouse:'Estate clubhouse / party room',school:'School / kindergarten',outdoor:'Outdoor / park',restaurant:'Restaurant',quiet:'Quiet / small-group visit'},
+  ages:{'3-5':'Ages 3–5','6-8':'Ages 6–8','9-12':'Ages 9–12',mixed:'Mixed ages'},
+  modes:{none:'No twisting this booking',birthday:'Birthday child only (plus optional helper models)', 'one-each':'One sculpture per child', station:'Timed twisting station'},
+  inflators:{electric:'Electric inflator',hand:'Hand pump',pre:'Pre-inflate before leaving'},
+  demo:'This is a preview. Print, export, and saving are unlocked in the full Party Cue download.',
+  confirmSuggest:'Replace the current rundown with a suggested one for this length, age band, and venue? Custom segment titles will be lost.',
+  over:function(n){return n+' min over the booked show length.';},
+  under:function(n){return n+' min still unscheduled — add a buffer, game, or photos.';},
+  on:'Rundown matches the booked show length.',
+  totals:function(used,dur,arrive,end){return 'Show time '+used+' / '+dur+' min  ·  Arrive '+arrive+'  ·  End '+end;},
+  needBalloons:function(n){return 'Pack '+n+' × 260Q balloons (includes breakage buffer and extras).';},
+  sculptures:function(n){return 'Sculptures to plan for: '+n;},
+  balloonTime:function(need,have){return 'Line/station time needed about '+need+' min'+(have!=null?'; balloon segment(s) total '+have+' min.':'');},
+  latexWarn:'Latex allergy is flagged. Do not pack standard 260Q latex. Confirm a non-latex plan with the organiser before the day.',
+  tightBalloons:'One sculpture per child will not fit this many children in the booked time at the current pace. Switch to birthday-only, a station with a cap, or add time.',
+  outdoor:'Outdoor booking: add shade, balloon weights, water, and a higher breakage buffer — heat and surfaces pop balloons faster.',
+  quiet:'Quiet-visit profile: shorter segments, lower volume, no loud effects. Confirm visiting rules and latex policy with the organiser. This is not medical advice.',
+  clubhouse:'Clubhouse / party room: confirm access time, lift, power sockets, and whether a table is provided.',
+  preInflate:'Pre-inflating: pack bags or nets, and leave extra prep time at home. Heat in transit will burst some balloons.',
+  packed:function(d,t){return d+' / '+t+' packed';}
+},
+zh:{
+  tagline:'兒童表演流程規劃工具',
+  setup:'場次資料', run:'演出流程', bal:'汽球數量', pack:'出發物資清單',
+  event:'活動名稱', date:'日期', start:'開場時間', host:'主辦／家長',
+  phone:'聯絡電話', venue:'場地名稱', venueType:'場地類型', kids:'小朋友人數',
+  age:'年齡層', duration:'表演時長', setupMin:'開場前佈置（分鐘）',
+  latex:'已知或可能有乳膠敏感', address:'地址／出入注意',
+  notes:'備註（敏感、停車、電源、安靜時段）',
+  template:'載入範本', imp:'匯入', exp:'匯出 JSON', print:'列印／PDF',
+  add:'新增環節', suggest:'按目前資料重做建議流程',
+  mode:'扭汽球安排', avg:'每個造型用球數', waste:'爆裂備用 %',
+  extra:'額外備用球', pace:'每個造型所需分鐘（排隊／攤位）', inflator:'打氣方式',
+  ref:'時間起點（請按自己的風格修改）',
+  footer:'派對提詞 Party Cue v1.0 — 供你自己的演出重複使用的離線規劃工具。所列時間只是起點，不是規定。本工具不是接案、報價或魔術揭密課程。請向主辦確認乳膠政策及場地規則。',
+  arrival:function(t,s){return '建議於 '+t+' 到場（開場前 '+s+' 分鐘佈置）。';},
+  types:{opening:'開場',trick:'魔術',participate:'互動魔術',balloon:'扭汽球',game:'遊戲',break:'緩衝',closer:'收場',photos:'合照／道別',custom:'自訂'},
+  venues:{home:'住宅',clubhouse:'屋苑會所／派對房',school:'學校／幼稚園',outdoor:'戶外／公園',restaurant:'食肆',quiet:'安靜／小群探訪'},
+  ages:{'3-5':'3–5 歲','6-8':'6–8 歲','9-12':'9–12 歲',mixed:'混合年齡'},
+  modes:{none:'是次不扭汽球',birthday:'只為壽星（及可選一兩位協助的小朋友）', 'one-each':'每位小朋友一個造型', station:'限時扭汽球攤位'},
+  inflators:{electric:'電動打氣機',hand:'手動打氣筒',pre:'出門前預先吹好'},
+  demo:'這是預覽版。完整版 Party Cue 下載可列印、匯出及儲存。',
+  confirmSuggest:'要用目前時長、年齡層和場地的建議流程，取代現有流程嗎？自訂環節名稱會消失。',
+  over:function(n){return '已超出預訂時長 '+n+' 分鐘。';},
+  under:function(n){return '尚餘 '+n+' 分鐘未編排 — 可加緩衝、遊戲或合照。';},
+  on:'流程剛好配合預訂時長。',
+  totals:function(used,dur,arrive,end){return '演出 '+used+' / '+dur+' 分鐘  ·  到場 '+arrive+'  ·  結束 '+end;},
+  needBalloons:function(n){return '應帶 '+n+' 個 260Q 長汽球（已計爆裂備用及額外備用）。';},
+  sculptures:function(n){return '預計造型數目：'+n;},
+  balloonTime:function(need,have){return '排隊／攤位約需 '+need+' 分鐘'+(have!=null?'；流程中汽球環節共 '+have+' 分鐘。':'。');},
+  latexWarn:'已標示乳膠敏感。請勿攜帶普通 260Q 乳膠汽球。演出前向主辦確認非乳膠方案。',
+  tightBalloons:'以目前速度，預訂時間內難以做到每位小朋友一個造型。請改為只為壽星、設攤位上限，或加長時段。',
+  outdoor:'戶外場次：請加遮陽、汽球重物、食水，並提高爆裂備用 — 高溫和粗糙表面較易爆球。',
+  quiet:'安靜探訪設定：環節較短、音量較低、避免大聲效果。請向主辦確認探訪規則及乳膠政策。這不是醫療建議。',
+  clubhouse:'會所／派對房：請確認入場時間、升降機、插座，以及是否提供桌子。',
+  preInflate:'預先打氣：請備袋子或網袋，並預留在家準備時間。運送途中受熱可能爆球。',
+  packed:function(d,t){return '已備 '+d+' / '+t+' 項';}
+}
+};
+
+const TYPE_COLOR = {opening:'#0e6b63',trick:'#147a72',participate:'#1a8a80',balloon:'#c23a2e',game:'#b8923a',break:'#a39274',closer:'#1f4e79',photos:'#5c6b7a',custom:'#8a8176'};
+
+function uid(){return Math.random().toString(36).slice(2,9)}
+function pad(n){return String(n).padStart(2,'0')}
+function parseTime(s){const [h,m]= (s||'15:00').split(':').map(Number);return (h||0)*60+(m||0)}
+function fmtTime(mins){const m=((Math.round(mins)%1440)+1440)%1440;return pad(Math.floor(m/60))+':'+pad(m%60)}
+function t(){return T[state.lang]||T.en}
+
+const STORAGE_KEY = 'party-cue-v1';
+
+function defaultState(){
+  return {
+    version:1,
+    lang:'en',
+    event:{
+      name:'Sample: 6th birthday (clubhouse)',
+      date:'',
+      startTime:'15:00',
+      host:'',
+      phone:'',
+      venue:'',
+      venueType:'clubhouse',
+      kids:12,
+      ageBand:'6-8',
+      durationMin:60,
+      setupMin:20,
+      latexAllergy:false,
+      address:'',
+      notes:''
+    },
+    balloon:{
+      mode:'one-each',
+      avgBalloons:1.2,
+      wastePct:15,
+      extra:8,
+      minutesPerSculpture:1.5,
+      inflator:'electric'
+    },
+    segments: suggestedSegments('en','6-8',60,'clubhouse','one-each',12),
+    packed:{}
+  };
+}
+
+function seg(type, titleKey, minutes, notes){
+  return {id:uid(), type, titleKey, title:'', minutes, notes:notes||''};
+}
+
+function suggestedSegments(lang, age, dur, venue, mode, kids){
+  dur = Number(dur);
+  const q = venue==='quiet';
+  const young = age==='3-5';
+  const older = age==='9-12';
+  let plan;
+  function balloonSlot(){
+    if(mode==='none') return 0;
+    if(mode==='birthday') return dur<=30?6:7;
+    if(mode==='station') return Math.min(18, Math.max(8, Math.round(dur*0.25)));
+    const need = Math.ceil((Number(kids)||0)*1.5 + 3);
+    const restMin = dur<=30?16:dur<=45?22:28;
+    return Math.max(6, Math.min(need, Math.max(6, dur - restMin)));
+  }
+  const balloonMin = balloonSlot();
+  const bKey = (mode==='one-each' || mode==='station') ? 'line' : 'bday';
+  if(q || dur<=30){
+    plan = [
+      ['opening','open',4],
+      ['participate','part',7],
+      ['balloon',bKey, balloonMin||6],
+      ['closer','close',5],
+      ['photos','bye',8]
+    ];
+  } else if(dur<=45){
+    plan = young ? [
+      ['opening','open',4],['game','g1',6],['trick','t1',4],['balloon',bKey,balloonMin],['game','g2',8],['closer','close',5],['photos','bye',5],['break','buf',6]
+    ] : [
+      ['opening','open',5],['participate','part',7],['game','g1',6],['balloon',bKey,balloonMin],['game','g2',6],['closer','close',5],['photos','bye',5],['break','buf',5]
+    ];
+  } else if(dur<=60){
+    plan = older ? [
+      ['opening','open',6],['participate','part',8],['trick','t1',7],['balloon',bKey, balloonMin],['game','g1',8],['closer','close',7],['photos','bye',5],['break','buf',3]
+    ] : young ? [
+      ['opening','open',5],['game','g1',7],['trick','t1',5],['balloon',bKey,balloonMin],['game','g2',8],['participate','part',6],['closer','close',5],['photos','bye',5],['break','buf',9]
+    ] : [
+      ['opening','open',5],['participate','part',7],['game','g1',6],['balloon',bKey,balloonMin],['game','g2',6],['closer','close',6],['photos','bye',5],['break','buf',5]
+    ];
+  } else {
+    plan = [
+      ['opening','open',5],['participate','part',8],['game','g1',8],['balloon',bKey,balloonMin||16],['game','g2',10],['trick','t1',8],['game','g3',10],['closer','close',7],['photos','bye',6],['break','buf',12]
+    ];
+  }
+  const titles = {
+    en:{open:'Opening trick',part:'Participation routine',t1:'Stand-up / quick trick',bday:'Birthday balloon sculpture',line:'Balloon line or station',g1:'Game 1',g2:'Game 2',g3:'Game 3',close:'Closing routine',bye:'Photos and goodbye',buf:'Buffer'},
+    zh:{open:'開場魔術',part:'互動魔術',t1:'短魔術',bday:'壽星造型汽球',line:'扭汽球排隊或攤位',g1:'遊戲一',g2:'遊戲二',g3:'遊戲三',close:'收場節目',bye:'合照與道別',buf:'緩衝時間'}
+  };
+  const dict = titles[lang]||titles.en;
+  const out=[];
+  for(const [type,key,minutes] of plan){
+    if(minutes<=0) continue;
+    if(type==='balloon' && mode==='none') continue;
+    out.push({id:uid(), type, titleKey:key, title:dict[key]||key, minutes, notes:''});
+  }
+  let sum = out.reduce((a,s)=>a+Number(s.minutes),0);
+  let buf = out.find(s=>s.type==='break');
+  const diff = dur - sum;
+  if(diff !== 0){
+    if(!buf){
+      buf={id:uid(),type:'break',titleKey:'buf',title:dict.buf,minutes:0,notes:''};
+      out.push(buf);
+    }
+    buf.minutes = Math.max(0, Number(buf.minutes) + diff);
+    if(buf.minutes < 1){
+      const i = out.indexOf(buf);
+      if(i>=0) out.splice(i,1);
+    }
+  }
+  return out;
+}
+
+function applyTemplateTitles(){
+  const lang = state.lang;
+  const dictEn = {open:'Opening trick',part:'Participation routine',t1:'Stand-up / quick trick',bday:'Birthday balloon sculpture',line:'Balloon line or station',g1:'Game 1',g2:'Game 2',g3:'Game 3',close:'Closing routine',bye:'Photos and goodbye',buf:'Buffer'};
+  const dictZh = {open:'開場魔術',part:'互動魔術',t1:'短魔術',bday:'壽星造型汽球',line:'扭汽球排隊或攤位',g1:'遊戲一',g2:'遊戲二',g3:'遊戲三',close:'收場節目',bye:'合照與道別',buf:'緩衝時間'};
+  const a=dictEn, b=dictZh, target = lang==='zh'?b:a;
+  state.segments.forEach(s=>{
+    if(s.titleKey && (s.title===a[s.titleKey] || s.title===b[s.titleKey] || !s.title)){
+      s.title = target[s.titleKey]||s.title;
+    }
+  });
+}
+
+let state = (PARAMS.get('reset')==='1' ? null : load()) || defaultState();
+if(LANG_PARAM==='zh' || LANG_PARAM==='en'){
+  state.lang = LANG_PARAM;
+  applyTemplateTitles();
+}
+
+
+
+function load(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return null;
+    const s = JSON.parse(raw);
+    if(!s || s.version!==1) return null;
+    return s;
+  }catch(e){ return null; }
+}
+function save(){
+  if(DEMO) return;
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+}
+
+function readForm(){
+  const e = state.event;
+  e.name = val('eventName'); e.date=val('eventDate'); e.startTime=val('startTime')||'15:00';
+  e.host=val('host'); e.phone=val('phone'); e.venue=val('venue'); e.venueType=val('venueType');
+  e.kids=num('kids',1); e.ageBand=val('ageBand'); e.durationMin=num('durationMin',60);
+  e.setupMin=num('setupMin',0); e.latexAllergy=document.getElementById('latexAllergy').checked;
+  e.address=val('address'); e.notes=document.getElementById('notes').value;
+  const b=state.balloon;
+  b.mode=val('balloonMode'); b.avgBalloons=num('avgBalloons',1.2); b.wastePct=num('wastePct',15);
+  b.extra=num('extra',0); b.minutesPerSculpture=num('minutesPerSculpture',1.5); b.inflator=val('inflator');
+}
+function val(id){return document.getElementById(id).value}
+function num(id,d){const n=parseFloat(document.getElementById(id).value);return Number.isFinite(n)?n:d}
+
+function fillSelect(id, map, selected){
+  const el=document.getElementById(id);
+  el.innerHTML = Object.entries(map).map(([k,v])=>'<option value="'+k+'"'+(k==selected?' selected':'')+'>'+esc(v)+'</option>').join('');
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function fillForm(){
+  const i=t(), e=state.event, b=state.balloon;
+  document.documentElement.lang = state.lang==='zh'?'zh-HK':'en';
+  document.getElementById('title').textContent = state.lang==='zh' ? '派對提詞 Party Cue' : 'Party Cue';
+  document.getElementById('tagline').textContent = i.tagline;
+  document.getElementById('setupTitle').textContent = i.setup;
+  document.getElementById('runTitle').textContent = i.run;
+  document.getElementById('balTitle').textContent = i.bal;
+  document.getElementById('packTitle').textContent = i.pack;
+  document.getElementById('refTitle').textContent = i.ref;
+  document.getElementById('footer').textContent = i.footer;
+  const labels = [['lEvent','event'],['lDate','date'],['lStart','start'],['lHost','host'],['lPhone','phone'],['lVenue','venue'],['lVenueType','venueType'],['lKids','kids'],['lAge','age'],['lDuration','duration'],['lSetup','setupMin'],['lLatex','latex'],['lAddress','address'],['lNotes','notes'],['lMode','mode'],['lAvg','avg'],['lWaste','waste'],['lExtra','extra'],['lPace','pace'],['lInflator','inflator']];
+  labels.forEach(([id,k])=>{const el=document.getElementById(id); if(el) el.textContent=i[k];});
+  document.getElementById('btnTemplate').textContent=i.template;
+  document.getElementById('btnImport').textContent=i.imp;
+  document.getElementById('btnExport').textContent=i.exp;
+  document.getElementById('btnPrint').textContent=i.print;
+  document.getElementById('btnAdd').textContent=i.add;
+  document.getElementById('btnSuggest').textContent=i.suggest;
+  document.getElementById('btnEn').setAttribute('aria-pressed', state.lang==='en'?'true':'false');
+  document.getElementById('btnZh').setAttribute('aria-pressed', state.lang==='zh'?'true':'false');
+  fillSelect('venueType', i.venues, e.venueType);
+  fillSelect('ageBand', i.ages, e.ageBand);
+  fillSelect('balloonMode', i.modes, b.mode);
+  fillSelect('inflator', i.inflators, b.inflator);
+  const dur=document.getElementById('durationMin');
+  dur.innerHTML=[30,45,60,75,90,120].map(n=>'<option value="'+n+'"'+(n==e.durationMin?' selected':'')+'>'+n+(state.lang==='zh'?' 分鐘':' min')+'</option>').join('');
+  set('eventName',e.name); set('eventDate',e.date); set('startTime',e.startTime||'15:00');
+  set('host',e.host); set('phone',e.phone); set('venue',e.venue);
+  set('kids',e.kids); set('setupMin',e.setupMin); set('address',e.address);
+  document.getElementById('notes').value=e.notes||'';
+  document.getElementById('latexAllergy').checked=!!e.latexAllergy;
+  set('avgBalloons',b.avgBalloons); set('wastePct',b.wastePct); set('extra',b.extra); set('minutesPerSculpture',b.minutesPerSculpture);
+  if(DEMO){
+    const ban=document.getElementById('demoBanner');
+    ban.hidden=false; ban.innerHTML=esc(i.demo);
+    document.getElementById('btnExport').disabled=true;
+    document.getElementById('btnPrint').disabled=true;
+  }
+  renderAll();
+}
+function set(id,v){document.getElementById(id).value = v==null?'':v}
+
+function showUsed(){return state.segments.reduce((a,s)=>a+Number(s.minutes||0),0)}
+function balloonMath(){
+  const e=state.event, b=state.balloon, kids=Number(e.kids)||0;
+  let sculptures=0;
+  if(b.mode==='none' || e.latexAllergy){ sculptures=0; }
+  else if(b.mode==='birthday'){ sculptures = 1 + Math.min(2, Math.max(0, Math.ceil(kids/8))); }
+  else if(b.mode==='one-each'){ sculptures = kids; }
+  else if(b.mode==='station'){
+    const have = balloonSegmentMinutes();
+    sculptures = Math.max(1, Math.min(kids, Math.floor(have / Math.max(0.5, b.minutesPerSculpture))));
+  }
+  const raw = sculptures * Number(b.avgBalloons||1);
+  const withWaste = raw * (1 + Number(b.wastePct||0)/100);
+  const total = e.latexAllergy ? 0 : Math.ceil(withWaste + Number(b.extra||0));
+  const inflatePer = b.inflator==='hand'?0.5:b.inflator==='electric'?0.1:0;
+  const timeNeed = sculptures * Number(b.minutesPerSculpture||1.5) + (b.inflator==='pre'?0: total*inflatePer);
+  return {sculptures,total,timeNeed, have:balloonSegmentMinutes()};
+}
+function balloonSegmentMinutes(){return state.segments.filter(s=>s.type==='balloon').reduce((a,s)=>a+Number(s.minutes||0),0)}
+
+function warnings(){
+  const i=t(), e=state.event, b=state.balloon, out=[];
+  const used=showUsed(), dur=Number(e.durationMin);
+  if(used>dur) out.push({k:'warn', text:i.over(used-dur)});
+  else if(used<dur) out.push({k:'warn', text:i.under(dur-used)});
+  else out.push({k:'ok', text:i.on});
+  if(e.latexAllergy) out.push({k:'warn', text:i.latexWarn});
+  const bm=balloonMath();
+  if(!e.latexAllergy && b.mode==='one-each' && bm.timeNeed > bm.have + 1 && kidsEnoughTight()) out.push({k:'warn', text:i.tightBalloons});
+  if(e.venueType==='outdoor') out.push({k:'info', text:i.outdoor});
+  if(e.venueType==='quiet') out.push({k:'info', text:i.quiet});
+  if(e.venueType==='clubhouse') out.push({k:'info', text:i.clubhouse});
+  if(b.inflator==='pre' && b.mode!=='none') out.push({k:'info', text:i.preInflate});
+  return out;
+}
+function kidsEnoughTight(){return (Number(state.event.kids)||0) >= 1 && state.balloon.mode==='one-each'}
+
+function packingItems(){
+  const e=state.event, b=state.balloon, zh=state.lang==='zh';
+  const items=[];
+  const add=(id,en,z)=>items.push({id,label:zh?z:en});
+  add('runsheet','Printed run sheet + backup copy on your phone','列印流程表，電話亦存一份備份');
+  add('phone','Fully charged phone and a small power bank','電話充滿電，加小型充電器');
+  add('water','Water for you; pack extra if outdoors','自備食水；戶外請多帶');
+  add('sanitizer','Hand sanitizer and wet wipes','搓手液及濕紙巾');
+  add('wastes','Bin bag or balloon-scrap bag','垃圾袋或汽球碎袋');
+  add('tape','Scissors, tape, and a marker','剪刀、膠紙、白板筆');
+  add('music','Music playlist and a speaker (plus backup cable)','歌單及喇叭（加備用線）');
+  add('firstaid','Basic first-aid items you already carry','你慣常攜帶的基本急救用品');
+  add('host','Host phone, address, and parking / access notes','主辦電話、地址、停車／出入備註');
+  if(e.venueType==='clubhouse' || e.venueType==='school') add('power','Extension lead; confirm sockets in advance','拖板；預先確認插座');
+  if(e.venueType==='outdoor'){ add('shade','Shade / hat and extra water','遮陽／帽及額外食水'); add('weights','Balloon weights and a ground sheet if needed','汽球重物，需要時加地墊'); }
+  if(e.venueType==='restaurant') add('closeup','Close-up pad or a small tray; plan a tighter footprint','近景墊或小托盤；預備較窄場地');
+  if(e.venueType==='quiet') add('quietkit','Quiet props only; extra sanitizer; confirm visiting rules','只用較安靜道具；加備搓手液；確認探訪規則');
+  if(b.mode!=='none' && !e.latexAllergy){
+    add('balloons','260Q balloons in the calculated quantity, mixed colours','按計算數量帶齊 260Q 長汽球，顏色混合');
+    add('pump', b.inflator==='hand'?'Hand pump and a spare':'Electric inflator, battery or cable, and a spare hand pump', b.inflator==='hand'?'手動打氣筒及備用一只':'電動打氣機、電池或電線，另備手動打氣筒');
+    add('clips','Balloon clips or a marker for names if you offer that','汽球夾；如會寫名字請帶筆');
+    if(b.inflator==='pre') add('bags','Large bags or nets for pre-inflated balloons','預先打氣用的大袋或網袋');
+  }
+  if(e.latexAllergy) add('nonlatex','Non-latex alternative agreed with the organiser — do not pack 260Q latex','已與主辦協議的非乳膠方案 — 不要帶 260Q 乳膠汽球');
+  add('props','Your opening, participation, and closer props, each in its own pouch','開場、互動、收場道具，各放獨立袋');
+  add('backup','One backup trick that uses almost no table space','一個幾乎不需桌子的後備節目');
+  return items;
+}
+
+function renderAll(){
+  const i=t(), e=state.event;
+  const arrive = fmtTime(parseTime(e.startTime)-Number(e.setupMin||0));
+  const end = fmtTime(parseTime(e.startTime)+showUsed());
+  document.getElementById('arrivalHint').textContent = i.arrival(arrive, e.setupMin||0);
+
+  const warns=warnings();
+  document.getElementById('warns').innerHTML = warns.map(w=>'<div class="'+w.k+'">'+esc(w.text)+'</div>').join('');
+
+  const used=showUsed();
+  const tl=document.getElementById('timeline');
+  tl.innerHTML = state.segments.map(s=>{
+    const w = used? (Number(s.minutes)/used*100) : 0;
+    return '<span class="t-'+s.type+'" style="width:'+w+'%;background:'+(TYPE_COLOR[s.type]||'#888')+'"></span>';
+  }).join('');
+  const legendTypes=[...new Set(state.segments.map(s=>s.type))];
+  document.getElementById('legend').innerHTML = legendTypes.map(tp=>'<span><i style="background:'+(TYPE_COLOR[tp]||'#888')+'"></i>'+esc(i.types[tp]||tp)+'</span>').join('');
+
+  let cursor = parseTime(e.startTime);
+  document.getElementById('segList').innerHTML = state.segments.map((s,idx)=>{
+    const start=cursor; cursor += Number(s.minutes||0);
+    return '<div class="seg-row" data-id="'+s.id+'">'
+      +'<div class="clock">'+fmtTime(start)+'<div style="font-weight:650;color:var(--muted);font-size:.7rem">'+fmtTime(cursor)+'</div></div>'
+      +'<select class="seg-type" data-k="type">'+Object.entries(i.types).map(([k,v])=>'<option value="'+k+'"'+(s.type===k?' selected':'')+'>'+esc(v)+'</option>').join('')+'</select>'
+      +'<div><input class="field" data-k="title" value="'+esc(s.title)+'" aria-label="Segment title"><input class="field" data-k="notes" value="'+esc(s.notes||'')+'" placeholder="'+(state.lang==='zh'?'備註／道具':'Notes / props')+'" style="margin-top:4px;font-weight:500;font-size:.85rem"></div>'
+      +'<label class="lbl" style="margin:0"><span>'+(state.lang==='zh'?'分鐘':'min')+'</span><input class="field" data-k="minutes" type="number" min="1" max="60" value="'+esc(s.minutes)+'"></label>'
+      +'<div class="iconbtns no-print"><button type="button" data-act="up" aria-label="Up">▲</button><button type="button" data-act="down" aria-label="Down">▼</button><button type="button" data-act="del" aria-label="Delete">×</button></div>'
+      +'</div>';
+  }).join('');
+
+  const dur=Number(e.durationMin), cls = used>dur?'over':used<dur?'under':'on';
+  document.getElementById('totals').innerHTML = '<span class="'+cls+'">'+esc(i.totals(used,dur,arrive,end))+'</span>';
+
+  const bm=balloonMath();
+  const stats=[];
+  stats.push(stat(i.sculptures(bm.sculptures)));
+  if(e.latexAllergy){ stats.push(stat(i.latexWarn)); }
+  else if(state.balloon.mode==='none'){ stats.push(stat(state.lang==='zh'?'是次不計算扭汽球用球。':'No twisting balloons to pack for this booking.')); }
+  else {
+    stats.push(stat(i.needBalloons(bm.total), true));
+    stats.push(stat(i.balloonTime(Math.ceil(bm.timeNeed*10)/10, bm.have)));
+  }
+  document.getElementById('balloonStats').innerHTML = stats.join('');
+  document.getElementById('balloonHint').textContent = state.lang==='zh'
+    ? '260Q 是派對造型最常用的長汽球。數字是出發用的規劃數量，不是保證。'
+    : '260Q is the usual long balloon for party sculptures. These figures are a packing plan, not a guarantee.';
+
+  const items=packingItems();
+  const done=items.filter(it=>state.packed[it.id]).length;
+  document.getElementById('packList').innerHTML = '<div class="hint">'+esc(i.packed(done,items.length))+'</div>' + items.map(it=>{
+    const on=!!state.packed[it.id];
+    return '<label><input type="checkbox" data-pack="'+it.id+'"'+(on?' checked':'')+'> <span>'+esc(it.label)+'</span></label>';
+  }).join('');
+
+  document.getElementById('refBody').innerHTML = state.lang==='zh'
+    ? '<p>開場 4–6 分鐘；互動魔術 6–8 分鐘；短魔術約 3–5 分鐘；收場 5–7 分鐘。簡單一個球的造型，熟手排隊時每個約 1–2 分鐘（已計交給小朋友的時間）；壽星造型加介紹約 4–6 分鐘。電動打氣每個約數秒，手動打氣每個約 20–40 秒。3–5 歲：環節宜短、遊戲宜多、造型宜簡單。9–12 歲：可偏重魔術，減少幼稚遊戲。以上只是起點，請用你實際的速度改「每個造型所需分鐘」。</p>'
+    : '<p>Opening 4–6 min; participation 6–8 min; a quick stand-up trick about 3–5 min; closer 5–7 min. A simple one-balloon sculpture in a working line is often about 1–2 minutes each including the hand-off; a presented birthday sculpture is often 4–6 min. Electric inflation is a few seconds per balloon; a hand pump is often 20–40 seconds. Ages 3–5: shorter beats, more games, simpler sculptures. Ages 9–12: more magic, fewer very young games. These are starting points — set “minutes per sculpture” to your real pace.</p>';
+}
+function stat(text, strong){return '<div class="stat"><span'+(strong?' style="font-weight:800"':'')+'>'+esc(text)+'</span></div>'}
+
+function bind(){
+  document.getElementById('btnEn').onclick=()=>{state.lang='en'; applyTemplateTitles(); fillForm(); save();};
+  document.getElementById('btnZh').onclick=()=>{state.lang='zh'; applyTemplateTitles(); fillForm(); save();};
+  ['setupCard'].forEach(()=>{});
+  const formIds=['eventName','eventDate','startTime','host','phone','venue','venueType','kids','ageBand','durationMin','setupMin','address','notes','latexAllergy','balloonMode','avgBalloons','wastePct','extra','minutesPerSculpture','inflator'];
+  formIds.forEach(id=>{
+    const el=document.getElementById(id);
+    el.addEventListener('change', onForm);
+    el.addEventListener('input', onForm);
+  });
+  document.getElementById('btnSuggest').onclick=()=>{
+    if(!confirm(t().confirmSuggest)) return;
+    readForm();
+    state.segments = suggestedSegments(state.lang, state.event.ageBand, state.event.durationMin, state.event.venueType, state.balloon.mode, state.event.kids);
+    renderAll(); save();
+  };
+  document.getElementById('btnTemplate').onclick=()=>{
+    if(!confirm(t().confirmSuggest)) return;
+    readForm();
+    state.segments = suggestedSegments(state.lang, state.event.ageBand, state.event.durationMin, state.event.venueType, state.balloon.mode, state.event.kids);
+    renderAll(); save();
+  };
+  document.getElementById('btnAdd').onclick=()=>{
+    state.segments.push({id:uid(), type:'custom', titleKey:'', title: state.lang==='zh'?'新環節':'New segment', minutes:5, notes:''});
+    renderAll(); save();
+  };
+  document.getElementById('segList').addEventListener('click', ev=>{
+    const btn=ev.target.closest('button'); if(!btn) return;
+    const row=ev.target.closest('.seg-row'); if(!row) return;
+    const id=row.getAttribute('data-id');
+    const idx=state.segments.findIndex(s=>s.id===id); if(idx<0) return;
+    const act=btn.getAttribute('data-act');
+    if(act==='del') state.segments.splice(idx,1);
+    if(act==='up' && idx>0){ const [x]=state.segments.splice(idx,1); state.segments.splice(idx-1,0,x); }
+    if(act==='down' && idx<state.segments.length-1){ const [x]=state.segments.splice(idx,1); state.segments.splice(idx+1,0,x); }
+    renderAll(); save();
+  });
+  document.getElementById('segList').addEventListener('input', ev=>{
+    const row=ev.target.closest('.seg-row'); if(!row) return;
+    const id=row.getAttribute('data-id');
+    const s=state.segments.find(x=>x.id===id); if(!s) return;
+    const k=ev.target.getAttribute('data-k'); if(!k) return;
+    if(k==='minutes') s.minutes=Math.max(1, parseFloat(ev.target.value)||1);
+    else s[k]=ev.target.value;
+    if(k==='title') s.titleKey=''; // customised
+    renderAllKeepFocus(ev.target);
+    save();
+  });
+  document.getElementById('segList').addEventListener('change', ev=>{
+    const row=ev.target.closest('.seg-row'); if(!row) return;
+    const s=state.segments.find(x=>x.id===row.getAttribute('data-id')); if(!s) return;
+    const k=ev.target.getAttribute('data-k'); if(!k) return;
+    s[k]= ev.target.value;
+    renderAll(); save();
+  });
+  document.getElementById('packList').addEventListener('change', ev=>{
+    const id=ev.target.getAttribute('data-pack'); if(!id) return;
+    state.packed[id]=!!ev.target.checked; save(); renderAll();
+  });
+  document.getElementById('btnExport').onclick=()=>{
+    if(DEMO) return;
+    readForm();
+    const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    const safe=(state.event.name||'show').replace(/[^\w\u4e00-\u9fff\- ]+/g,'').trim()||'show';
+    a.download='party-cue-'+safe+'.json';
+    a.click(); URL.revokeObjectURL(a.href);
+  };
+  document.getElementById('btnImport').onclick=()=>document.getElementById('fileIn').click();
+  document.getElementById('fileIn').onchange=ev=>{
+    const f=ev.target.files&&ev.target.files[0]; if(!f) return;
+    const reader=new FileReader();
+    reader.onload=()=>{
+      try{
+        const s=JSON.parse(reader.result);
+        if(!s||!s.event||!Array.isArray(s.segments)) throw new Error('bad');
+        s.version=1; state=s; fillForm(); save();
+      }catch(err){ alert(state.lang==='zh'?'無法讀取這個檔案。':'Could not read that file.'); }
+    };
+    reader.readAsText(f); ev.target.value='';
+  };
+  document.getElementById('btnPrint').onclick=()=>{ if(DEMO) return; readForm(); renderAll(); window.print(); };
+}
+function renderAllKeepFocus(el){
+  const k=el.getAttribute('data-k');
+  const row=el.closest('.seg-row');
+  const id=row&&row.getAttribute('data-id');
+  const start=el.selectionStart, end=el.selectionEnd;
+  renderAll();
+  if(!id) return;
+  const next=document.querySelector('.seg-row[data-id="'+id+'"] [data-k="'+k+'"]');
+  if(next && next.focus){ next.focus(); try{ next.setSelectionRange(start,end);}catch(e){} }
+}
+function onForm(){ readForm(); renderAll(); save(); }
+
+bind();
+fillForm();
+})();
+</script>
+</body>
+</html>
